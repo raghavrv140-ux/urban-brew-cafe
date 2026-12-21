@@ -1,22 +1,32 @@
 import sqlite3
 
-conn = sqlite3.connect("database.db")
+def init_db():
+    conn = sqlite3.connect("database.db")
 
-conn.execute("DELETE FROM menu")
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS menu (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            price INTEGER NOT NULL
+        )
+    """)
 
-items = [
-    ("Cappuccino", 149),
-    ("Café Latte", 179),
-    ("Iced Mocha", 199),
-    ("Chocolate Brownie", 129)
-]
+    count = conn.execute(
+        "SELECT COUNT(*) FROM menu"
+    ).fetchone()[0]
 
-conn.executemany(
-    "INSERT INTO menu (name, price) VALUES (?, ?)",
-    items
-)
+    if count == 0:
+        items = [
+            ("Cappuccino", 149),
+            ("Café Latte", 179),
+            ("Iced Mocha", 199),
+            ("Chocolate Brownie", 129)
+        ]
 
-conn.commit()
-conn.close()
+        conn.executemany(
+            "INSERT INTO menu (name, price) VALUES (?, ?)",
+            items
+        )
 
-print("Menu updated successfully!")
+    conn.commit()
+    conn.close()

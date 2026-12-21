@@ -1,9 +1,11 @@
+from database import init_db
 from flask import Flask, render_template, request, redirect, session
 import sqlite3
 import os
 
 app = Flask(__name__)
 app.secret_key = os.urandom(32)
+init_db()
 
 
 @app.route("/")
