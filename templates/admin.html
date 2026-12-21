@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+    <h1>Urban Brew Café - Admin Dashboard</h1>
+
+    <h2>Add Menu Item</h2>
+
+    <form method="POST" action="/admin/add">
+        <input type="text" name="name"
+               placeholder="Item Name" required>
+
+        <input type="number" name="price"
+               placeholder="Price" min="1" required>
+
+        <button type="submit">Add Item</button>
+    </form>
+
+    <hr>
+
+    <h2>Manage Menu</h2>
+
+    {% for item in menu %}
+
+    <div class="menu-card">
+    <h3>{{ item[1] }}</h3>
+
+        <form method="POST" action="/admin/edit/{{ item[0] }}">
+            <input type="number" name="price"
+                   value="{{ item[2] }}" min="1" required>
+
+            <button type="submit">Update Price</button>
+        </form>
+
+        <form method="POST" action="/admin/delete/{{ item[0] }}"
+              onsubmit="return confirm('Delete this item?');">
+
+            <button type="submit">Delete Item</button>
+        </form>
+
+        <hr>
+    </div>
+
+    {% endfor %}
+
+    <a href="/">Back to Website</a>
+    <a href="/logout">Logout</a>
+
+</body>
+</html>
