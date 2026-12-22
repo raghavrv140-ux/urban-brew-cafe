@@ -18,7 +18,7 @@ topButton.setAttribute("aria-label", "Back to top");
 
 Object.assign(topButton.style, {
     position: "fixed",
-    bottom: "20px",
+    bottom: "105px",
     right: "20px",
     background: "#4B2E24",
     color: "white",
@@ -103,4 +103,112 @@ document.addEventListener("DOMContentLoaded", function () {
         noResults.hidden = visibleCount !== 0;
     });
 
+});
+// URBAN BREW - SHOPPING CART
+
+let cart = [];
+
+const cartButton = document.getElementById("cartButton");
+const cartCount = document.getElementById("cartCount");
+
+function updateCartCount() {
+    const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+    cartCount.textContent = totalItems;
+}
+
+document.querySelectorAll(".add-to-cart").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const name = this.dataset.name;
+        const price = Number(this.dataset.price);
+
+        const existingItem = cart.find(item => item.name === name);
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        updateCartCount();
+        renderCart();
+
+        this.textContent = "Added ✓";
+
+        setTimeout(() => {
+            this.textContent = "Add to Cart";
+        }, 1000);
+
+    });
+
+});
+// OPEN AND CLOSE SHOPPING CART
+
+const cartPanel = document.getElementById("cartPanel");
+const closeCart = document.getElementById("closeCart");
+
+cartButton.addEventListener("click", function () {
+    cartPanel.classList.toggle("active");
+});
+
+closeCart.addEventListener("click", function () {
+    cartPanel.classList.remove("active");
+});
+function renderCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
+        cartTotal.textContent = "0";
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <p>${item.name}</p>
+                <button onclick="changeQuantity(${index}, -1)">−</button>
+                <span>${item.quantity}</span>
+                <button onclick="changeQuantity(${index}, 1)">+</button>
+                <span>₹${item.price * item.quantity}</span>
+            </div>
+        `;
+    });
+
+    cartTotal.textContent = total;
+}
+
+   function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCartCount();
+    renderCart();
+}
+// CHECKOUT BUTTON
+
+const checkoutButton = document.getElementById("checkoutButton");
+
+checkoutButton.addEventListener("click", function () {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Checkout clicked! Order system coming soon.");
 });
