@@ -63,3 +63,44 @@ themeToggle.addEventListener("change", () => {
     }
 
 });
+// URBAN BREW - LIVE MENU SEARCH
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("menuSearch");
+    const menuCards = document.querySelectorAll(".menu-card");
+    const menuContainer = document.querySelector(".menu-container");
+
+    if (!searchInput || !menuContainer) return;
+
+    const noResults = document.createElement("p");
+    noResults.className = "no-results";
+    noResults.textContent = "No matching menu items found. Try another search!";
+    noResults.hidden = true;
+    menuContainer.appendChild(noResults);
+
+    searchInput.addEventListener("input", function () {
+
+        const searchText = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        menuCards.forEach(function (card) {
+
+            const itemName = card.querySelector("h3").textContent.toLowerCase();
+            const itemDescription = card.querySelector("p").textContent.toLowerCase();
+
+            const matches =
+                itemName.includes(searchText) ||
+                itemDescription.includes(searchText);
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        noResults.hidden = visibleCount !== 0;
+    });
+
+});
