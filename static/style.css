@@ -625,3 +625,20 @@ body.dark-mode .menu-search input {
         transition-duration: .01ms !important;
     }
 }
+/* Admin Login Button */
+.admin-button {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #c9a45c;
+    border-radius: 6px;
+    color: #c9a45c;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.admin-button:hover {
+    background-color: #c9a45c;
+    color: #1b1713;
+}
