@@ -410,3 +410,120 @@ footer p {
     margin: 25px auto;
     overflow: hidden;
 }
+/* LIGHT AND DARK MODE SWITCH */
+
+.theme-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    position: relative;
+}
+
+.theme-switch input {
+    position: absolute;
+    opacity: 0;
+}
+
+.slider {
+    width: 44px;
+    height: 24px;
+    background: #B58A5A;
+    border-radius: 30px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: 0.3s;
+}
+
+.theme-switch input:checked + .slider {
+    background: #4B2E24;
+}
+
+.theme-switch input:checked + .slider::before {
+    transform: translateX(20px);
+}
+
+.theme-switch input:focus-visible + .slider {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* DARK MODE COLOURS */
+
+body.dark-mode {
+    --cream: #1A1512;
+    --white: #2D231E;
+    --beige: #3B2C24;
+    --brown: #D4A373;
+    --dark-brown: #F7F1E8;
+    --gold: #D4A373;
+
+    color: #F7F1E8;
+    background: var(--cream);
+}
+
+body.dark-mode .hero-content > p:not(.subtitle),
+body.dark-mode .about-content > p:not(.subtitle),
+body.dark-mode .section-heading > p:not(.subtitle),
+body.dark-mode .menu-card p,
+body.dark-mode .contact-details {
+    color: #D8C9BC;
+}
+
+body.dark-mode footer {
+    background: #120E0C;
+    color: #F7F1E8;
+}
+
+body.dark-mode .nav-button,
+body.dark-mode .primary-button {
+    color: #1A1512;
+}
+/* Fix theme switch visibility */
+.theme-switch {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    visibility: visible !important;
+    opacity: 1 !important;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1000;
+}
+
+.theme-switch .slider {
+    display: inline-block !important;
+    width: 50px;
+    height: 26px;
+    background: #795548;
+    border-radius: 30px;
+    position: relative;
+    cursor: pointer;
+}
+
+.theme-switch .slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: 0.3s;
+}
+
+.theme-switch input:checked + .slider::before {
+    transform: translateX(24px);
+}

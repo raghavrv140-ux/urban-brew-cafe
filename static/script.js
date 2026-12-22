@@ -41,3 +41,25 @@ window.addEventListener("scroll", () => {
 topButton.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
+// LIGHT AND DARK MODE TOGGLE
+
+const themeToggle = document.getElementById("theme-toggle");
+
+// Load saved theme
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+    themeToggle.checked = true;
+}
+
+// Switch between light and dark mode
+themeToggle.addEventListener("change", () => {
+
+    if (themeToggle.checked) {
+        document.body.classList.add("dark-mode");
+        localStorage.setItem("theme", "dark");
+    } else {
+        document.body.classList.remove("dark-mode");
+        localStorage.setItem("theme", "light");
+    }
+
+});

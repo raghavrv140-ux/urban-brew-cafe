@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Urban Brew Café | Fresh Coffee & Good Vibes</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +29,18 @@
             </ul>
 
             <a href="#menu" class="nav-button">Explore Menu</a>
+
+<!-- Light / Dark Mode Switch -->
+<label class="theme-switch">
+    <span>☀️</span>
+
+    <input type="checkbox" id="theme-toggle"
+           aria-label="Toggle dark mode">
+
+    <span class="slider"></span>
+
+    <span>🌙</span>
+</label>
         </nav>
     </header>
 
@@ -178,7 +190,7 @@
         <p>© 2026 Urban Brew Café. All rights reserved.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
 </html>
