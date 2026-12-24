@@ -12,9 +12,30 @@ init_db()
 def home():
     conn = sqlite3.connect("database.db")
     menu = conn.execute("SELECT * FROM menu").fetchall()
+    reviews = conn.execute(
+        "SELECT * FROM reviews ORDER BY id DESC"
+    ).fetchall()
     conn.close()
 
-    return render_template("index.html", menu=menu)
+    return render_template("index.html", menu=menu, reviews=reviews)
+
+
+@app.route("/submit-review", methods=["POST"])
+def submit_review():
+    name = request.form.get("name", "").strip()
+    rating = request.form.get("rating", "")
+    experience = request.form.get("experience", "").strip()
+
+    if name and rating in ["1", "2", "3", "4", "5"] and experience:
+        conn = sqlite3.connect("database.db")
+        conn.execute(
+            "INSERT INTO reviews (name, rating, experience) VALUES (?, ?, ?)",
+            (name[:80], int(rating), experience[:1000])
+        )
+        conn.commit()
+        conn.close()
+
+    return redirect("/#reviews")
 
 
 @app.route("/login", methods=["GET", "POST"])
