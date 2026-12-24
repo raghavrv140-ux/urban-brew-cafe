@@ -63,13 +63,30 @@ def admin():
 
     conn = sqlite3.connect("database.db")
     menu = conn.execute("SELECT * FROM menu").fetchall()
+    reviews = conn.execute(
+        "SELECT * FROM reviews ORDER BY id DESC"
+    ).fetchall()
     conn.close()
 
-    return render_template("admin.html", menu=menu)
+    return render_template(
+        "admin.html", menu=menu, reviews=reviews
+    )
 
 
+@app.route("/admin/delete-review/<int:id>", methods=["POST"])
+def delete_review(id):
+    if not session.get("admin"):
+        return redirect("/login")
+
+    conn = sqlite3.connect("database.db")
+    conn.execute("DELETE FROM reviews WHERE id = ?", (id,))
+    conn.commit()
+    conn.close()
+
+    return redirect("/admin")
 @app.route("/admin/add", methods=["POST"])
 def add_item():
+
     if not session.get("admin"):
         return redirect("/login")
 

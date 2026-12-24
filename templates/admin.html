@@ -47,6 +47,34 @@
 
     {% endfor %}
 
+   <hr>
+
+<h2>Manage Customer Reviews</h2>
+
+{% for review in reviews %}
+
+<div class="menu-card">
+    <h3>{{ review[1] }}</h3>
+
+    <p>Rating: {{ review[2] }} / 5 ⭐</p>
+
+    <p>{{ review[3] }}</p>
+
+    <form method="POST"
+          action="/admin/delete-review/{{ review[0] }}"
+          onsubmit="return confirm('Delete this review?');">
+
+        <button type="submit">Delete Review</button>
+    </form>
+</div>
+
+{% else %}
+
+<p>No customer reviews yet.</p>
+
+{% endfor %}
+
+<hr>
     <a href="/">Back to Website</a>
     <a href="/logout">Logout</a>
 
