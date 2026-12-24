@@ -778,3 +778,197 @@ body.dark-mode .menu-search input {
 .checkout-button:hover {
     background: #e0bd78;
 }
+/* Christmas Snowfall */
+.snowflake {
+    position: fixed;
+    top: -30px;
+    color: white;
+    pointer-events: none;
+    z-index: 9999;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(-30px);
+    }
+    to {
+        transform: translateY(110vh);
+    }
+}
+/* Hanging Christmas Tree */
+.christmas-tree {
+    position: fixed;
+    top: 0;
+    right: 25px;
+    z-index: 1000;
+    pointer-events: none;
+    text-align: center;
+    transform-origin: top center;
+    animation: treeSwing 3s ease-in-out infinite;
+}
+
+.tree-string {
+    width: 2px;
+    height: 65px;
+    background: gold;
+    margin: 0 auto;
+}
+
+.christmas-tree span {
+    display: block;
+    font-size: 55px;
+    filter: drop-shadow(0 0 10px gold);
+}
+
+@keyframes treeSwing {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
+}
+/* Christmas Lights */
+.christmas-lights {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 24px;
+    background: #18271c;
+    border-top: 2px solid gold;
+    pointer-events: none;
+}
+
+.christmas-lights span {
+    font-size: 18px;
+    animation: twinkle 1.5s ease-in-out infinite alternate;
+}
+
+.christmas-lights span:nth-child(2n) {
+    animation-delay: 0.5s;
+}
+
+.christmas-lights span:nth-child(3n) {
+    animation-delay: 1s;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.4;
+        filter: drop-shadow(0 0 2px gold);
+    }
+
+    to {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px gold);
+    }
+}
+/* Merry Christmas Banner */
+.christmas-banner {
+    display: inline-block;
+    background: linear-gradient(135deg, #b30000, #e63946);
+    color: #ffd700;
+    border: 2px solid #ffd700;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    animation: christmasGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes christmasGlow {
+    from {
+        box-shadow: 0 0 5px gold;
+    }
+    to {
+        box-shadow: 0 0 20px gold, 0 0 30px red;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-banner {
+        animation: none;
+    }
+}
+/* Santa Hat on Logo */
+.logo {
+    position: relative;
+}
+
+.logo .santa-hat {
+    position: absolute;
+    top: -20px;
+    left: -8px;
+    font-size: 28px;
+    transform: rotate(-25deg);
+    pointer-events: none;
+}
+/* Christmas Santa Hat */
+.logo {
+    position: relative;
+}
+
+.logo .santa-hat {
+    position: absolute;
+    top: -16px;
+    left: -5px;
+    width: 30px;
+    height: 22px;
+    background: #d62828;
+    border-radius: 70% 80% 10% 10%;
+    border-bottom: 6px solid white;
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+.logo .santa-hat::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    top: -3px;
+    right: -5px;
+}
+/* Christmas Footer Greeting */
+.footer-christmas {
+    color: #ffd700;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin: 15px 0;
+    animation: footerGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes footerGlow {
+    from {
+        text-shadow: 0 0 5px gold;
+    }
+    to {
+        text-shadow: 0 0 15px gold, 0 0 25px red;
+    }
+}
+/* Bouncing Christmas gift */
+.christmas-gift {
+    display: inline-block;
+    font-size: 40px;
+    animation: giftBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-gift {
+        animation: none;
+    }
+}

@@ -15,10 +15,21 @@
 
 <body>
 
+    <!-- Christmas Lights -->
+    <div class="christmas-lights" aria-hidden="true">
+        <span>💡</span><span>💡</span><span>💡</span>
+        <span>💡</span><span>💡</span><span>💡</span>
+        <span>💡</span><span>💡</span><span>💡</span>
+        <span>💡</span><span>💡</span><span>💡</span>
+    </div>
+
     <!-- Navigation -->
     <header>
         <nav class="navbar">
-            <a href="#" class="logo">URBAN BREW<span>.</span></a>
+   <a href="#" class="logo">
+    <span class="santa-hat" aria-hidden="true"></span>
+    URBAN BREW<span>.</span>
+</a>
 
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
@@ -45,6 +56,10 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-content">
+            <div class="christmas-gift" aria-hidden="true">🎁</div>
+           <div class="christmas-banner">
+    🎄 Merry Christmas! 🎅
+</div> 
             <p class="subtitle">WELCOME TO URBAN BREW</p>
 
             <h1>Good Coffee.<br>Great Moments.</h1>
@@ -188,11 +203,16 @@
     </section>
 
     <!-- Footer -->
-    <footer>
-        <h2>URBAN BREW.</h2>
-        <p>Good Coffee. Great Moments.</p>
-        <p>© 2026 Urban Brew Café. All rights reserved.</p>
-    </footer>
+<footer>
+    <h2>URBAN BREW.</h2>
+    <p>Good Coffee. Great Moments.</p>
+
+    <p class="footer-christmas">
+        🎄 Merry Christmas & Happy New Year! 🎉
+    </p>
+
+    <p>© 2026 Urban Brew Café. All rights reserved.</p>
+</footer>
 
    <!-- Floating Shopping Cart -->
 <div class="floating-cart" id="floatingCart">
@@ -226,5 +246,10 @@
 </div>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 
+<!-- Hanging Christmas Tree -->
+<div class="christmas-tree">
+    <div class="tree-string"></div>
+    <span>🎄</span>
+</div>
 </body>
 </html>
